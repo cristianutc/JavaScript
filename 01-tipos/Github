@@ -1,0 +1,23 @@
+let int = 19;
+let float = 5.5;
+let String = "Daniel";
+let boolean = true;
+let long = 12304789;
+let char = "a";
+let undedfined;
+let nul = null;
+
+console.log(
+  "Usuario\n" +
+    String +
+    "\nEdad: " +
+    int +
+    "\nDebe: " +
+    float +
+    "\nletra: " +
+    char +
+    "\nlong: " +
+    long +
+    "\nestado: " +
+    true
+);
