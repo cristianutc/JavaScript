@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crud Empleados</title>
+</head>
+<body>
+    <h1>Empleados</h1>
+
+    <h2>Agregar empleados</h2>
+
+    <input
+        type="text"
+        id="nombre"
+        placeholder="Nombre">
+
+        <br><br>
+
+        <input
+        type="text"
+        id="puesto"
+        placeholder="Puesto">
+
+        <br><br>
+
+        <input
+            type="text"
+            id="salario"
+            placeholder="Salario">
+
+            <br><br>
+
+            <button
+            id="btnGuardar"
+             onclick="agregarEmpleado()">
+                Agregar
+            </button>
+
+            <hr>
+
+             <button onclick="cargarEmpleados()">
+                Ver empleados
+             </button>
+
+                <div id="resultado"></div>
+
+            <script src="app.js"></script>
+    
+</body>
+</html>

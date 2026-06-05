@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Buscador de Pasajeros</title>
+</head>
+
+<body>
+
+    <h1>Buscar Pasajeros</h1>
+
+    <input
+        type="text"
+        id="nombre"
+        placeholder="Escribe un nombre">
+
+    <button onclick="buscarPasajero()">
+        Buscar
+    </button>
+
+    <hr>
+
+    <div id="resultado"></div>
+
+    <script>
+
+        async function buscarPasajero() {
+
+            const nombre =
+                document.getElementById("nombre").value;
+
+            const respuesta =
+                await fetch(
+                    `http://localhost:3000/pasajeros/buscar?nombre=${nombre}`
+                );
+
+            const datos = await respuesta.json();
+
+            const resultado =
+                document.getElementById("resultado");
+
+            resultado.innerHTML = "";
+
+            for(const pasajero of datos){
+
+    resultado.innerHTML += `
+
+        <div>
+
+            <h3>
+                ${pasajero.nombre}
+                ${pasajero.apellido}
+            </h3>
+
+            <p>
+                Pasaporte:
+                ${pasajero.pasaporte}
+            </p>
+
+            <p>
+                Teléfono:
+                ${pasajero.telefono}
+            </p>
+
+            <p>
+                Correo:
+                ${pasajero.correo}
+            </p>
+
+            <hr>
+
+        </div>
+
+    `;
+}
+        }
+    </script>
+
+</body>
+
+</html>
